@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <title>Ice and Water Shield Calculator — Rolls, Squares &amp; Cost</title>
+  <meta name="description" content="Free ice and water shield calculator. Enter the roof area you need to cover and choose a 1.5 or 2.0 square roll to estimate rolls, roofing squares, and cost — with a waste allowance for laps.">
+  <meta name="keywords" content="ice and water shield calculator, ice and water barrier calculator, ice and water shield rolls, ice and water shield coverage per roll, leak barrier calculator, ice dam membrane calculator, roofing underlayment calculator, how many rolls of ice and water shield">
+  <link rel="canonical" href="https://toolchive.com/ice-and-water-shield-calculator">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://toolchive.com/ice-and-water-shield-calculator">
+  <meta property="og:title" content="Ice and Water Shield Calculator — Rolls, Squares &amp; Cost">
+  <meta property="og:description" content="Estimate how many rolls of ice and water shield you need, roofing squares, and cost — with a waste allowance for laps.">
+  <meta property="og:image" content="https://toolchive.com/og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ice and Water Shield Calculator">
+  <meta name="twitter:description" content="Calculate ice and water shield rolls, squares, and cost.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ice and Water Shield Calculator",
+    "description": "Estimate how many rolls of ice and water shield (leak barrier) are needed for the roof area you specify, based on roll coverage and a waste allowance.",
+    "url": "https://toolchive.com/ice-and-water-shield-calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --border: rgba(0,0,0,0.09);
+      --text: #1a1a18;
+      --text-muted: #888780;
+      --accent: #607089;
+      --accent-bg: #eceef2;
+      --radius: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181a;
+        --surface: #202224;
+        --border: rgba(255,255,255,0.1);
+        --text: #f0ede8;
+        --text-muted: #888780;
+        --accent: #8595ad;
+        --accent-bg: #1a1e24;
+      }
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px 80px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .site-nav {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .site-nav a { color: var(--text-muted); }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .field-row:last-child { margin-bottom: 0; }
+
+    .field-row label {
+      font-size: 14px;
+      font-weight: 500;
+      min-width: 140px;
+    }
+
+    .field-row input[type="number"] {
+      width: 110px;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+    }
+
+    .input-suffix {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: -8px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-basis: 100%;
+      margin-top: -10px;
+    }
+
+    .unit-toggle {
+      display: flex;
+      gap: 0;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      width: fit-content;
+    }
+
+    .unit-btn {
+      font-size: 13px;
+      padding: 6px 16px;
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .unit-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .results-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+
+    .result-hero {
+      text-align: center;
+      padding: 8px 0 20px;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .result-hero-value {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .result-hero-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .result-row:last-child { border-bottom: none; }
+
+    .result-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .result-value {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .cost-value { color: var(--accent); }
+
+    .btn-kofi {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: var(--radius);
+      border: none;
+      background: #D63A35;
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s;
+    }
+
+    .btn-kofi:hover { filter: brightness(1.1); text-decoration: none; }
+
+    .support-row {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 24px;
+    }
+
+    .about {
+      width: 100%;
+      max-width: 640px;
+      margin-top: 32px;
+    }
+
+    .about h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .about h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    .about p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .ref-table th {
+      text-align: left;
+      padding: 8px 12px;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-weight: 500;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .ref-table td {
+      padding: 10px 12px;
+      border-bottom: 0.5px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  
+    /* --- unified polish (Toolchive) --- */
+    .card { box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    @media (prefers-color-scheme: dark) { .card { box-shadow: 0 1px 2px rgba(0,0,0,0.25); } }
+    header h1 { display: flex; align-items: center; justify-content: center; gap: 13px; flex-wrap: wrap; }
+    .h1-emoji {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; font-size: 30px; line-height: 1;
+      background: var(--accent-bg); border-radius: 14px; flex: none;
+    }
+    .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 8px; }
+    .rel-card {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      color: var(--text); font-size: 14px; background: var(--surface);
+      transition: border-color .15s, transform .15s, box-shadow .15s, background .15s;
+    }
+    .rel-card:hover {
+      border-color: var(--accent); background: var(--accent-bg);
+      transform: translateY(-2px); box-shadow: 0 6px 16px -6px rgba(0,0,0,0.18);
+    }
+    .rel-emoji { font-size: 18px; }
+      .ad-slot{display:block;width:100%;max-width:640px;margin:20px auto;min-height:90px;}
+    @media(max-width:767px){.ad-slot{min-height:250px;max-width:300px;}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many square feet does a roll of ice and water shield cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common roll sizes cover 150 or 200 square feet. GAF WeatherWatch, for example, lists a 1.5-square roll at 150 sq ft (36 in × 50 ft) and a 2.0-square roll at 200 sq ft (36 in × 66.7 ft), both excluding laps. Roll sizes vary by manufacturer, so check your product's label."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many rolls of ice and water shield do I need?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide the area you need to cover, plus a waste allowance for laps and cuts, by the coverage per roll and round up. For example, a 40 ft eave with a 3 ft strip is 120 sq ft; with 15% waste that is 138 sq ft, which fits in one 2.0-square roll (200 sq ft)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much extra should I buy for laps and cuts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Manufacturer coverage figures exclude laps, so add a waste allowance. A 10–15% allowance is a common planning rule of thumb for side and end laps plus cuts; follow the manufacturer's installation instructions for the required lap widths and coverage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I put ice and water shield over the whole roof?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually it is installed only at vulnerable areas — eaves, valleys, rakes, and around chimneys, skylights, and other penetrations. Some codes or roof designs call for more coverage. Check your local building code and the membrane manufacturer's installation instructions."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3907469815607655"
+       crossorigin="anonymous"></script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-20L9E9M9KL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-20L9E9M9KL');
+  </script>
+</head>
+<body>
+
+  <div class="site-nav"><a href="/">← Back to Toolchive</a></div>
+
+  <header>
+    <h1><span class="h1-emoji">🧊</span> Ice and Water Shield Calculator</h1>
+    <p>Enter the roof area that needs leak-barrier coverage and pick a roll size to find how many rolls of ice and water shield you need, the roofing squares, and the estimated cost.</p>
+    <div class="byline">By the <a href="/about">Toolchive Team</a> · Last updated <time datetime="2026-12-15">December 15, 2026</time> · <a href="#methodology">Methodology &amp; sources</a></div>
+  </header>
+  <main>
+
+  <div class="card">
+    <div class="card-title">Area to cover</div>
+
+    <div class="field-row">
+      <label>Units</label>
+      <div class="unit-toggle">
+        <button class="unit-btn active" id="btn-imperial" onclick="setUnit('imperial')">Feet</button>
+        <button class="unit-btn" id="btn-metric" onclick="setUnit('metric')">Meters</button>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label>Length to cover</label>
+      <input type="number" id="length" value="40" min="0" step="0.1">
+      <span class="input-suffix lenUnit">ft</span>
+    </div>
+    <div class="field-row">
+      <label>Width of the strip</label>
+      <input type="number" id="width" value="3" min="0" step="0.1">
+      <span class="input-suffix lenUnit">ft</span>
+      <span class="field-hint">Measure one zone at a time — for example an eave strip (eave length × strip width) or a valley (valley length × width). Add separate zones together.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Roll size</div>
+    <div class="field-row">
+      <label>Coverage per roll</label>
+      <div class="preset-btns" id="rollPresets"></div>
+    </div>
+    <div class="field-row">
+      <label>Custom coverage</label>
+      <input type="number" id="rollCoverage" value="200" min="1" step="1">
+      <span class="input-suffix">sq ft</span>
+      <span class="field-hint">1.5 square roll = 150 sq ft; 2.0 square roll = 200 sq ft. Check the label on your product — sizes vary by brand.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Laps, waste &amp; price</div>
+    <div class="field-row">
+      <label>Waste allowance</label>
+      <div class="preset-btns" id="wastePresets"></div>
+    </div>
+    <div class="field-row">
+      <label>Custom waste</label>
+      <input type="number" id="waste" value="15" min="0" step="1">
+      <span class="input-suffix">%</span>
+      <span class="field-hint">Manufacturer coverage excludes laps. 10–15% covers side and end laps, cut pieces, and corners.</span>
+    </div>
+    <div class="field-row">
+      <label>Price per roll</label>
+      <input type="number" id="priceRoll" value="" min="0" step="1" placeholder="0">
+      <span class="input-suffix">$</span>
+      <span class="field-hint">Enter the shelf price for the roll size you selected.</span>
+    </div>
+  </div>
+
+  
+
+  <div class="results-card" id="resultsCard">
+    <div id="resultsBody"></div>
+  </div>
+
+  <div class="support-row">
+    <a class="btn-kofi" href="https://ko-fi.com/chenevan979-droid" target="_blank" rel="noopener">
+      ☕ Support this free tool
+    </a>
+  </div>
+
+  
+  <div class="ad-slot" id="ad-results" aria-hidden="true"></div>
+  <div class="about">
+    <h2>How to calculate how many rolls of ice and water shield you need</h2>
+    <p>
+      Ice and water shield is a self-adhering <strong>leak barrier</strong> installed under roofing at the
+      places where water can back up or get in — typically the <strong>eaves</strong> (the lower roof edge),
+      <strong>valleys</strong>, and around chimneys, skylights, and vents. You usually do not cover the whole
+      roof, so start by working out the area of the zones that need protection.
+    </p>
+
+    <h3>The formula, step by step</h3>
+    <p>
+      1. <strong>Area of one zone</strong> = length × width of the strip (for example, a 40 ft eave with a 3 ft strip = 120 sq ft).<br>
+      2. <strong>Total area</strong> = add up every zone you are covering (eaves, valleys, rakes, penetrations).<br>
+      3. <strong>With laps and waste</strong> = total area × (1 + waste % ÷ 100).<br>
+      4. <strong>Rolls</strong> = area with waste ÷ coverage per roll (150 sq ft for a 1.5-square roll, 200 sq ft for a 2.0-square roll), rounded up.
+    </p>
+
+    <h3>Common roll sizes</h3>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Roll label</th>
+          <th>Coverage per roll</th>
+          <th>Nominal roll size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1.5 square</td><td>150 sq ft</td><td>36 in × 50 ft</td></tr>
+        <tr><td>2.0 square</td><td>200 sq ft</td><td>36 in × 66.7 ft</td></tr>
+      </tbody>
+    </table>
+    <p>
+      These figures are the published nominal coverage for GAF WeatherWatch® and exclude laps. Other
+      manufacturers sell slightly different roll sizes, so enter the coverage printed on your product's label.
+    </p>
+
+    <h3>Worked example: a 40 ft eave</h3>
+    <p>
+      A 40 ft long eave with a 3 ft wide strip needs 120 sq ft. Add 15% for laps and cuts: 120 × 1.15 = 138 sq ft.
+      That fits in one <strong>2.0-square roll</strong> (200 sq ft) with some left over, or one
+      <strong>1.5-square roll</strong> (150 sq ft) with very little spare.
+    </p>
+
+    <h3>Where ice and water shield is used</h3>
+    <p>
+      Many building codes require a leak barrier along the eaves where ice dams can form, and manufacturers
+      note that codes in cold regions (GAF cites areas where the January average temperature is 25°F or lower)
+      commonly require one. Whether a strip is required, how wide it must be, and how many layers are needed
+      depends on your local code and roof design. This calculator only does the arithmetic — it does not decide
+      where coverage is required.
+    </p>
+
+    <h3>Don't forget laps and installation limits</h3>
+    <p>
+      Manufacturer coverage excludes laps, so add about <strong>10–15%</strong> for side and end laps, cut
+      pieces, and corners. Keep the rolls in dry storage and follow the manufacturer's installation
+      instructions for surface temperature, primer use, and exposure time before shingles go on. Roofing is
+      fall-prone work — for anything above a single low slope, hire a qualified roofer.
+    </p>
+
+    <h2 id="methodology">Methodology &amp; sources</h2>
+    <p>
+      <strong>How this calculator works:</strong> each zone is area = length × width, converted to square feet
+      (1 m = 3.28084 ft; 1 m² = 10.7639 sq ft). Area with waste = area × (1 + waste% ÷ 100). Rolls = ceil(area
+      with waste ÷ coverage per roll). Squares = area with waste ÷ 100. Estimated cost = rolls × price per roll.
+      The waste allowance is a planning allowance for laps and cuts, not a manufacturer requirement.
+    </p>
+    <p>
+      <strong>Sources:</strong> roll sizes and nominal coverage follow the
+      <a href="https://www.gaf.com/en-us/document-library/documents/data-sheets/weatherwatch-mineral-surfaced-leak-barrier-sell-sheet-resul103.pdf" target="_blank" rel="noopener">GAF WeatherWatch® sell sheet (RESUL103)</a>,
+      which lists 150 ft² per 1.5-square roll (36 in × 50 ft) and 200 ft² per 2.0-square roll (36 in × 66.7 ft),
+      excluding laps. Installation requirements and code rules vary — always follow the manufacturer's
+      instructions and your local building code. Last reviewed:
+      <time datetime="2026-12-15">December 15, 2026</time> by the <a href="/about">Toolchive Team</a>.
+    </p>
+  </div>
+
+  <nav style="width:100%;max-width:640px;margin-top:56px">
+        <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:16px">More free calculators</div>
+    <div class="rel-grid">
+      <a class="rel-card" href="/tile-calculator"><span class="rel-emoji">🔲</span> Tile</a>
+      <a class="rel-card" href="/flooring-calculator"><span class="rel-emoji">🪵</span> Flooring</a>
+      <a class="rel-card" href="/wallpaper-calculator"><span class="rel-emoji">🧻</span> Wallpaper</a>
+      <a class="rel-card" href="/drywall-calculator"><span class="rel-emoji">🧱</span> Drywall</a>
+      <a class="rel-card" href="/deck-calculator"><span class="rel-emoji">🪵</span> Deck</a>
+      <a class="rel-card" href="/insulation-calculator"><span class="rel-emoji">🧣</span> Insulation</a>
+      <a class="rel-card" href="/siding-calculator"><span class="rel-emoji">🏡</span> Siding</a>
+      <a class="rel-card" href="/retaining-wall-calculator"><span class="rel-emoji">🧱</span> Retaining Wall</a>
+      <a class="rel-card" href="/stair-calculator"><span class="rel-emoji">🪜</span> Stairs</a>
+      <a class="rel-card" href="/paint-calculator"><span class="rel-emoji">🖌️</span> Paint</a>
+      <a class="rel-card" href="/concrete-calculator"><span class="rel-emoji">🏗️</span> Concrete</a>
+      <a class="rel-card" href="/gravel-calculator"><span class="rel-emoji">🪨</span> Gravel</a>
+      <a class="rel-card" href="/mulch-calculator"><span class="rel-emoji">🍂</span> Mulch</a>
+      <a class="rel-card" href="/fence-calculator"><span class="rel-emoji">🪵</span> Fence Cost</a>
+      <a class="rel-card" href="/sod-calculator"><span class="rel-emoji">🌿</span> Sod</a>
+      <a class="rel-card" href="/carpet-calculator"><span class="rel-emoji">🛋️</span> Carpet</a>
+      <a class="rel-card" href="/moving-box-calculator"><span class="rel-emoji">📦</span> Moving Boxes</a>
+      <a class="rel-card" href="/curtain-calculator"><span class="rel-emoji">🪟</span> Curtains</a>
+      <a class="rel-card" href="/bbq-meat-calculator"><span class="rel-emoji">🔥</span> BBQ Meat</a>
+      <a class="rel-card" href="/party-food-calculator"><span class="rel-emoji">🎉</span> Party Food</a>
+      <a class="rel-card" href="/party-drink-calculator"><span class="rel-emoji">🍹</span> Party Drinks</a>
+      <a class="rel-card" href="/pizza-calculator"><span class="rel-emoji">🍕</span> Pizza</a>
+      <a class="rel-card" href="/taco-bar-calculator"><span class="rel-emoji">🌮</span> Taco Bar</a>
+      <a class="rel-card" href="/coffee-calculator"><span class="rel-emoji">☕</span> Coffee</a>
+      <a class="rel-card" href="/recipe-scaler"><span class="rel-emoji">🍳</span> Recipe Scaler</a>
+      <a class="rel-card" href="/cooking-conversion"><span class="rel-emoji">⚗️</span> Cooking Conversion</a>
+      <a class="rel-card" href="/food-cost-calculator"><span class="rel-emoji">🧾</span> Food Cost</a>
+      <a class="rel-card" href="/tip-calculator"><span class="rel-emoji">💵</span> Tip</a>
+      <a class="rel-card" href="/sleep-calculator"><span class="rel-emoji">😴</span> Sleep</a>
+      <a class="rel-card" href="/bmi-calculator"><span class="rel-emoji">⚖️</span> BMI</a>
+      <a class="rel-card" href="/calorie-calculator"><span class="rel-emoji">🍽️</span> Calories</a>
+      <a class="rel-card" href="/water-intake-calculator"><span class="rel-emoji">💧</span> Water Intake</a>
+      <a class="rel-card" href="/pace-calculator"><span class="rel-emoji">🏃</span> Running Pace</a>
+      <a class="rel-card" href="/loan-calculator"><span class="rel-emoji">🏦</span> Loan Payment</a>
+      <a class="rel-card" href="/compound-interest-calculator"><span class="rel-emoji">📈</span> Compound Interest</a>
+      <a class="rel-card" href="/savings-calculator"><span class="rel-emoji">💰</span> Savings Goal</a>
+      <a class="rel-card" href="/unit-price-calculator"><span class="rel-emoji">🏷️</span> Unit Price</a>
+      <a class="rel-card" href="/percentage-calculator"><span class="rel-emoji">💯</span> Percentage</a>
+      <a class="rel-card" href="/aspect-ratio-calculator"><span class="rel-emoji">📐</span> Aspect Ratio</a>
+      <a class="rel-card" href="/color-palette-generator"><span class="rel-emoji">🎨</span> Color Palette</a>
+      <a class="rel-card" href="/body-fat-calculator"><span class="rel-emoji">📏</span> Body Fat</a>
+      <a class="rel-card" href="/age-calculator"><span class="rel-emoji">🎂</span> Age</a>
+      <a class="rel-card" href="/turkey-calculator"><span class="rel-emoji">🦃</span> Turkey Size</a>
+      <a class="rel-card" href="/baking-conversion-calculator"><span class="rel-emoji">🧁</span> Baking Conversion</a>
+      <a class="rel-card" href="/protein-calculator"><span class="rel-emoji">💪</span> Protein</a>
+      <a class="rel-card" href="/due-date-calculator"><span class="rel-emoji">🤰</span> Due Date</a>
+      <a class="rel-card" href="/steps-to-miles-calculator"><span class="rel-emoji">👣</span> Steps to Miles</a>
+      <a class="rel-card" href="/pool-volume-calculator"><span class="rel-emoji">🏊</span> Pool Volume</a>
+      <a class="rel-card" href="/budget-calculator"><span class="rel-emoji">💸</span> Budget</a>
+      <a class="rel-card" href="/debt-payoff-calculator"><span class="rel-emoji">💳</span> Debt Payoff</a>
+      <a class="rel-card" href="/grade-calculator"><span class="rel-emoji">📝</span> Grade</a>
+      <a class="rel-card" href="/irrigation-calculator"><span class="rel-emoji">💧</span> Irrigation</a>
+      <a class="rel-card" href="/halloween-candy-calculator"><span class="rel-emoji">🎃</span> Halloween Candy</a>
+      <a class="rel-card" href="/thanksgiving-sides-calculator"><span class="rel-emoji">🍂</span> Thanksgiving Sides</a>
+    </div></div>
+  </nav>
+  <div class="ad-slot" id="ad-content" aria-hidden="true"></div>
+
+  </main>
+  <footer>
+    <p>Free ice and water shield calculator · <a href="/">More tools at Toolchive</a> · <a href="https://ko-fi.com/chenevan979-droid" target="_blank" rel="noopener">Support on Ko-fi</a> · <a href="/about">About</a> · <a href="/privacy-policy">Privacy</a> · <a href="/disclaimer">Disclaimer</a></p>
+  </footer>
+  <script>
+    const ROLL_PRESETS = [
+      { label: '1.5 sq · 150 ft²', sqft: 150 },
+      { label: '2.0 sq · 200 ft²', sqft: 200 },
+    ];
+    const WASTE_PRESETS = [10, 15, 20];
+    let unit = 'imperial';
+    let rollCoverage = 200;
+
+    function renderPresets() {
+      document.getElementById('rollPresets').innerHTML = ROLL_PRESETS.map(r =>
+        `<button class="preset-btn ${r.sqft===200?'active':''}" data-roll="${r.sqft}" onclick="setRoll(${r.sqft},this)">${r.label}</button>`
+      ).join('');
+      document.getElementById('wastePresets').innerHTML = WASTE_PRESETS.map(w =>
+        `<button class="preset-btn ${w===15?'active':''}" data-w="${w}" onclick="setWaste(${w},this)">${w}%</button>`
+      ).join('');
+    }
+
+    function setUnit(u) {
+      unit = u;
+      document.getElementById('btn-imperial').classList.toggle('active', u === 'imperial');
+      document.getElementById('btn-metric').classList.toggle('active', u === 'metric');
+      document.querySelectorAll('.lenUnit').forEach(e => e.textContent = u === 'imperial' ? 'ft' : 'm');
+      calculate();
+    }
+
+    function setRoll(sqft, btn) {
+      rollCoverage = sqft;
+      document.getElementById('rollCoverage').value = sqft;
+      document.querySelectorAll('#rollPresets .preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calculate();
+    }
+
+    function setWaste(w, btn) {
+      document.getElementById('waste').value = w;
+      document.querySelectorAll('#wastePresets .preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calculate();
+    }
+
+    function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+    function calculate() {
+      const toFt = unit === 'imperial' ? 1 : 3.28084;
+      const areaSqFt = num('length') * toFt * num('width') * toFt;
+      const wastePct = num('waste');
+      const areaWithWaste = areaSqFt * (1 + wastePct / 100);
+      const coverage = Math.max(1, num('rollCoverage'));
+      const rolls = areaWithWaste > 0 ? Math.ceil(areaWithWaste / coverage) : 0;
+      const squares = areaWithWaste / 100;
+      const unitLabel = unit === 'imperial' ? 'sq ft' : 'm²';
+      const areaDisplay = unit === 'imperial' ? areaWithWaste : areaWithWaste / 10.7639;
+      const priceRoll = num('priceRoll');
+
+      let costRow = '';
+      if (priceRoll > 0 && rolls > 0) {
+        costRow = `
+          <div class="result-row">
+            <span class="result-label">Estimated material cost</span>
+            <span class="result-value cost-value">$${(rolls * priceRoll).toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+          </div>`;
+      }
+
+      document.getElementById('resultsBody').innerHTML = `
+        <div class="result-hero">
+          <div class="result-hero-value">${rolls.toLocaleString()}</div>
+          <div class="result-hero-label">🧊 rolls needed (incl. ${wastePct}% waste)</div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Area to cover</span>
+          <span class="result-value">${areaDisplay.toFixed(0)} ${unitLabel}</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Roofing squares (incl. waste)</span>
+          <span class="result-value">${squares.toFixed(2)}</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Roll coverage used</span>
+          <span class="result-value">${coverage.toLocaleString()} sq ft / roll</span>
+        </div>
+        ${costRow}
+      `;
+    }
+
+    ['length','width','waste','rollCoverage','priceRoll'].forEach(id =>
+      document.getElementById(id).addEventListener('input', calculate)
+    );
+
+    renderPresets();
+    calculate();
+  </script>
+</body>
+</html>
+
