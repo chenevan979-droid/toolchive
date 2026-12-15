@@ -414,6 +414,7 @@
   <header>
     <h1><span class="h1-emoji">🏠</span> Roofing Calculator</h1>
     <p>Enter your roof footprint and pitch to find the true roof area in squares, the number of shingle bundles you need, and estimated cost — with a waste allowance.</p>
+    <div class="byline">By the <a href="/about">Toolchive Team</a> · Last updated <time datetime="2026-12-15">December 15, 2026</time> · <a href="#methodology">Methodology &amp; sources</a></div>
   </header>
   <main>
 
@@ -534,6 +535,24 @@
       This gives a solid material estimate for a straightforward roof, but complex rooflines are hard to
       measure from the ground. For a real quote — and before climbing up there — have a roofer confirm the
       measurements and condition of the decking underneath.
+    </p>
+    <h2 id="methodology">Methodology &amp; sources</h2>
+    <p>
+      <strong>How this calculator works:</strong> roof footprint = building length × width. The pitch factor is
+      √(rise² + 12²) ÷ 12, where rise is the roof pitch per 12 inches of run (for example, 6/12 gives a factor
+      of about 1.118). True roof area = footprint × pitch factor; area with waste = roof area × (1 + waste% ÷ 100).
+      Squares = area in square feet ÷ 100 (metric areas are converted at 1 m² = 10.7639 sq ft). Bundles =
+      ceil(squares × 3), using the common packaging of three bundles per square for standard and architectural
+      asphalt shingles. Estimated cost = squares × price per square. The calculator does not size underlayment,
+      flashing, vents, or lumber.
+    </p>
+    <p>
+      <strong>Sources:</strong> roofing terminology and pitch geometry follow
+      <a href="https://www.nrca.net/" target="_blank" rel="noopener">NRCA</a> guidance, and bundle packaging
+      follows manufacturer information such as
+      <a href="https://www.owenscorning.com/en-us/roofing" target="_blank" rel="noopener">Owens Corning roofing</a>.
+      Bundle coverage varies by product — check the wrapper before ordering. Last reviewed:
+      <time datetime="2026-12-15">December 15, 2026</time> by the <a href="/about">Toolchive Team</a>.
     </p>
   </div>
 

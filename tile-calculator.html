@@ -407,6 +407,7 @@
   <header>
     <h1><span class="h1-emoji">🔲</span> Tile Calculator</h1>
     <p>Enter your room size and tile size to find out exactly how many tiles and boxes you need — with a waste factor and total cost. Works for floors, walls, backsplashes, and showers.</p>
+    <div class="byline">By the <a href="/about">Toolchive Team</a> · Last updated <time datetime="2026-12-15">December 15, 2026</time> · <a href="#methodology">Methodology &amp; sources</a></div>
   </header>
   <main>
 
@@ -541,6 +542,22 @@
       ignores them. But if you're tiling a wall with a large window or a floor around a kitchen island,
       subtract those areas from your length × width before calculating — or just rely on the waste factor
       to absorb small openings.
+    </p>
+    <h2 id="methodology">Methodology &amp; sources</h2>
+    <p>
+      <strong>How this calculator works:</strong> area to tile = length × width, converted to square feet
+      (1 m = 3.28084 ft). Area of one tile = tile width × tile height in the same units, converted to square
+      feet (1 in = 1/12 ft; cm are converted through metres). Bare tiles = area ÷ tile area; tiles needed =
+      ceil(bare tiles × (1 + waste% ÷ 100)). Boxes = ceil(tiles needed ÷ tiles per box), and estimated cost =
+      boxes × price per box. Grout lines are ignored because their area is negligible at typical joint widths.
+      Waste presets (5–20%) are planning allowances for cuts and breakage, not a code requirement.
+    </p>
+    <p>
+      <strong>Sources:</strong> area arithmetic is standard; cutting and layout allowances follow common tile
+      installation practice, and installation standards are published by the
+      <a href="https://www.tcnatile.com/" target="_blank" rel="noopener">Tile Council of North America (TCNA)</a>.
+      Always confirm the coverage printed on the box, the dye lot, and local requirements before ordering.
+      Last reviewed: <time datetime="2026-12-15">December 15, 2026</time> by the <a href="/about">Toolchive Team</a>.
     </p>
   </div>
 

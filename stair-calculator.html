@@ -407,6 +407,7 @@
   <header>
     <h1><span class="h1-emoji">🪜</span> Stair Calculator</h1>
     <p>Enter your total rise to get the number of steps, the exact rise and run of each step, and the stringer length — using safe, code-friendly stair proportions.</p>
+    <div class="byline">By the <a href="/about">Toolchive Team</a> · Last updated <time datetime="2026-12-15">December 15, 2026</time> · <a href="#methodology">Methodology &amp; sources</a></div>
   </header>
   <main>
 
@@ -500,6 +501,20 @@
       hazard and usually a code violation. This calculator keeps all steps equal by design. For structural
       stringers, handrails, and landings, follow your local building code and, for anything load-bearing,
       have the design checked.
+    </p>
+    <h2 id="methodology">Methodology &amp; sources</h2>
+    <p>
+      <strong>How this calculator works:</strong> risers (steps) = round(total rise ÷ target riser height), with a
+      minimum of 1; treads = risers − 1. Actual rise per step = total rise ÷ risers. Total run = treads × tread
+      run; stringer length = √(total rise² + total run²). Checks are evaluated in inches: step rise should not
+      exceed 7.75 in, tread run should be at least 10 in, and the comfort rule 2 × rise + run should fall between
+      24 and 25 in. Metric inputs are converted at 1 in = 2.54 cm for the checks.
+    </p>
+    <p>
+      <strong>Sources:</strong> the rise and tread limits follow the U.S. model residential building code
+      (International Residential Code, Section R311.7.5, stairs) and the 2R + T comfort rule used in stair
+      design. Local codes and the authority having jurisdiction always govern — verify before building. Last
+      reviewed: <time datetime="2026-12-15">December 15, 2026</time> by the <a href="/about">Toolchive Team</a>.
     </p>
   </div>
 

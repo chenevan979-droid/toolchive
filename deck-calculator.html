@@ -414,6 +414,7 @@
   <header>
     <h1><span class="h1-emoji">🪵</span> Deck Calculator</h1>
     <p>Enter your deck size and board dimensions to find out how many deck boards and screws you need — accounting for the gap between boards, waste, and total cost.</p>
+    <div class="byline">By the <a href="/about">Toolchive Team</a> · Last updated <time datetime="2026-12-15">December 15, 2026</time> · <a href="#methodology">Methodology &amp; sources</a></div>
   </header>
   <main>
 
@@ -542,6 +543,22 @@
       size the joists, beams, posts, or footings underneath, which depend on your span and local code. Plan
       those separately, and add about <strong>350 screws per 100 sq ft</strong> for fastening the boards
       down (two per board at each joist).
+    </p>
+    <h2 id="methodology">Methodology &amp; sources</h2>
+    <p>
+      <strong>How this calculator works:</strong> boards run parallel to the deck length. Coverage per row =
+      board width + gap between boards. Rows = ceil(deck width ÷ coverage). Total decking length = rows × deck
+      length; boards = ceil((total decking length ÷ board length) × (1 + waste% ÷ 100)). All inputs are converted
+      to feet (1 m = 3.28084 ft; 1 in = 1/12 ft). Fasteners are estimated at about 350 screws per 100 sq ft, which
+      corresponds to two screws per board at each joist when joists are 16 in on center. Estimated cost = boards ×
+      price per board. The calculator covers decking and screws only; it does not size joists, beams, posts,
+      ledger attachment, or footings.
+    </p>
+    <p>
+      <strong>Sources:</strong> structural members, spans, and attachment must follow
+      <a href="https://www.awc.org/" target="_blank" rel="noopener">American Wood Council</a> span tables, the
+      product manufacturer's installation guide, and your local building code. Last reviewed:
+      <time datetime="2026-12-15">December 15, 2026</time> by the <a href="/about">Toolchive Team</a>.
     </p>
   </div>
 
